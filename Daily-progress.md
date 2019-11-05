@@ -18,7 +18,7 @@ I started writing the SPARQL query that I need for all the Japanese prints. I'm 
 
 I started to practise cleaning some data with JavaScript. The data I'm using is a row with students' hobby's as gathered with a previous survey. This is how the data looks at the moment, before any cleaning is done:
 
-<detail>
+<details>
 <summary>Dirty survey data</summary>
 Voetbal, Gamen, Design, Schoenen verzamelen
 Voetbal; Gamen; Bioscoop;
@@ -95,4 +95,4 @@ Fitness,
     Dichten; blowen
 Games, tekenen, gitaar, muziek maken
 Films en series
-</detail>
+</details>
