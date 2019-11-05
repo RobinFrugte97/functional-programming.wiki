@@ -14,7 +14,9 @@ I have an interactive idea;
 
 Today I started off with sketching my concept in order to later pitch it to Richard for some feedback. We had a lecture about [D3](d3js.org) and gathering data. We can start using D3, although I'm still focused on getting my concept right.
 
-I started writing the SPARQL query that I need for all the Japanese prints. I'm still waiting on the endpoints to update so I can retrieve the coordinates as in longitude and latitude. 
+![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/schetsPrentenWereld.jpg)
+
+I started writing the SPARQL query that I need for all prints. I'm still waiting on the endpoints to update so I can retrieve the coordinates as in longitude and latitude. 
 
 I started to practise cleaning some data with JavaScript. The data I'm using is a row with students' hobby's as gathered with a previous survey. This is how the data looks at the moment, before any cleaning is done:
 
@@ -96,3 +98,11 @@ Fitness,
 Games, tekenen, gitaar, muziek maken
 Films en series
 </details>
+
+I will spend some time in the next couple of days to clean this data.
+
+### Changes to the concept
+
+I pitched my idea to Richard. I liked the idea, but he told me the data would be very one-sided. The majority of the prints originate from Japan. After the pitch I decided to change my concept to displaying all prints in Japan. In theory this will allow me to actually display the prints on a map, because I have more room now relatively speaking.
+
+![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/schetsPrentenJapan.jpg)
