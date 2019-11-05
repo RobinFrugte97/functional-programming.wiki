@@ -20,6 +20,7 @@ I started to practise cleaning some data with JavaScript. The data I'm using is 
 
 <details>
 <summary>Dirty survey data</summary>
+```
 Voetbal, Gamen, Design, Schoenen verzamelen
 Voetbal; Gamen; Bioscoop;
 
@@ -95,4 +96,5 @@ Fitness,
     Dichten; blowen
 Games, tekenen, gitaar, muziek maken
 Films en series
+```
 </details>
