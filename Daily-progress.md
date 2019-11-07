@@ -106,3 +106,15 @@ I will spend some time in the next couple of days to clean this data.
 I pitched my idea to Richard. I liked the idea, but he told me the data would be very one-sided. The majority of the prints originate from Japan. After the pitch I decided to change my concept to displaying all prints in Japan. In theory this will allow me to actually display the prints on a map, because I have more room now relatively speaking.
 
 ![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/schetsPrentenJapan.jpg)
+
+## 6-11-19
+
+
+## 7-11-19
+
+I started off today with my SPARQL query. I added the longitude and latitude of every entry to the query. 
+```
+?place skos:exactMatch/wgs84:lat ?lat .
+?place skos:exactMatch/wgs84:long ?long .
+?place skos:exactMatch/gn:parentCountry ?land .
+```
