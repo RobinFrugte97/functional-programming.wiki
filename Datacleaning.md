@@ -102,6 +102,8 @@ I used the map method to go through every entry in the survey, replacing all `,`
 I then started a method chain by following up the replace with a split to seperate one person's multiple hobby's. I used a regular expression with two cases to split on;
 `.split(/;| en /)`
 
+The next thing I wanted to tackle was to capitalize the first letter of each entry. I want to create a seperate function for this, to practice put reusable code in a seperate function. It is also in line with functional programming.
+
 ```
 function cleaningData(enqueteData){
     let splitData = enqueteData.split("\n")
@@ -119,3 +121,14 @@ cleaningData(enqueteData)
 ```
 
 I tried to add a function that changes every first letter to uppercase, since a lot of entries are all in lowercase. This does not work as it turns all entries into undefined. 
+
+I wanted to set all characters to lowercase so I can easily filter out invalid entries and to set the first letter to uppercase.
+
+```
+function entryToLowerCase(splitData) {
+    let lowerCaseData = splitData.map(entry => entry.toLowerCase())
+    console.log(lowerCaseData);
+}
+```
+
+I remove the second split; `.split(/;| en /)`. I did this because this created seperate arrays in the main data array. I wanted to try and make it so the data can be used again in a similar format.
