@@ -138,7 +138,7 @@ function entryToLowerCase(splitData) {
 ```
 ---
 
-I remove the second split; `.split(/;| en /)`. I did this because this created seperate arrays in the main data array. I wanted to try and make it so the data can be used again in a similar format.
+I removed the second split; `.split(/;| en /)`. I did this because this created seperate arrays in the main data array. I wanted to try and make it so the data can be used again in a similar format.
 
 ```
 function capitalizeFirstLetter(lowerCaseData){
