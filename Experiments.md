@@ -8,6 +8,7 @@ d3.csv("https://gist.github.com/RobinFrugte97/a5e17cb2420bb1a671ff3912fb1d8cda")
 First I tried loading in the data from my csv hosted on a gist on Github. I got an error related to gist, so I put the csv file locally.
 
 ---
+## SPARQL data
 
 I am fetching my SPARQL query data with an asynchoronous function;
 
