@@ -132,3 +132,36 @@ function entryToLowerCase(splitData) {
 ```
 
 I remove the second split; `.split(/;| en /)`. I did this because this created seperate arrays in the main data array. I wanted to try and make it so the data can be used again in a similar format.
+
+```
+function capitalizeFirstLetter(lowerCaseData){
+    let capitalizedData = lowerCaseData.map(entry => entry.charAt(0).toUpperCase())
+    console.log(capitalizedData)
+}
+```
+
+I continued with capitalizing the first letter of every entry. I tried using the map method to loop through all the entries and the `charAt(0)` to get the first letter of each entry. I set that letter to uppercase.
+
+When I log the result, I only get the single changed letter in uppercase. I have to join the rest of the entry somehow.
+
+```
+function capitalizeFirstLetter(lowerCaseData){
+    let capitalizedLetters = lowerCaseData.map(entry => entry.charAt(0).toUpperCase())
+    let joinableData = lowerCaseData.map(entry => entry.slice(1))
+    let capitalizedData = []
+    capitalizedData.push(capitalizedLetters+joinableData)
+
+    console.log(capitalizedData)
+}
+```
+I tried pushing the two arrays I want to combine in a single new array. This does not work, as it just pastes the arrays one after another. It doesn't combine them.
+
+
+```
+function capitalizeFirstLetter(lowerCaseData){
+    let capitalizedData = lowerCaseData.map(entry => entry.charAt(0).toUpperCase() + entry.slice(1))
+    console.log(capitalizedData)
+}
+```
+
+I have to add the rest of the string to it to combine them. If I slice the original entry from the second character, I get the part of the entry I want to combine with the capitalized first letter. (This took me way too long to figure out)
