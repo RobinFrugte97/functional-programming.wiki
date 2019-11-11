@@ -23,3 +23,33 @@ async function runQuery(queryUrl, query){
 ```
 
 I await the fetch results before I put it in a variable and turn it into JSON.
+
+---
+## D3 experiment
+
+```
+ <svg viewbox="0 0 1000 1000">
+        <defs>
+            <radialGradient id="myGradient">
+                <stop offset="10%" stop-color="gold" />
+                <stop offset="95%" stop-color="red" />
+            </radialGradient>
+        </defs>
+        
+        <!-- using my linear gradient -->
+        <g>
+            <circle cx="500" cy="250" r="120" fill="url('#myGradient')">
+                <animate attributeName="r" values="150;175;150" dur="3s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="450" cy="200" r="20" fill="black"></circle>
+            <circle cx="550" cy="200" r="20" fill="black"></circle>
+            <ellipse cx="500" cy="300" rx="40" ry="20" fill="black"></ellipse>
+            <rect width="20" height="20" x="510" y="250" fill="white">
+            </rect>
+        </g>
+    </svg>
+```
+
+For my first experiment with D3 I played around with different kinds of D3 supported elements. The first thing I did was create an SVG tag to render. After that I created a circle around the middle of my screen to create a smiley with. I added a circular gradient to the circle to play around with. I defined the gradient inside a defs tag, which allows me to call to the gradient inside it with an id. I then made the eyes by creating two circles and tweaking the offset. The mouth is a horizontally dominant ellipse. There is a rect tag for a tooth inside the mouth.
+
+![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/d3experiment.png)
