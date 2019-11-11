@@ -118,3 +118,11 @@ I started off today with my SPARQL query. I added the longitude and latitude of 
 ?place skos:exactMatch/wgs84:long ?long .
 ?place skos:exactMatch/gn:parentCountry ?land .
 ```
+## 8-11-19
+
+- Cleaning data
+- Progress discussion
+
+## 11-11-19
+
+Introduction to D3. I learned about the enter update and exit pattern of D3. The essence is that you enter elements in your dom by filling up the data you have loaded in. You then update these elements with whatever you need to make your visualization. Lastly you exit, which can for example remove any not used elements. Exit lets you do things with the elements that don't have any data assigned to them.
