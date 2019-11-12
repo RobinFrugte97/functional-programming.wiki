@@ -126,3 +126,11 @@ I started off today with my SPARQL query. I added the longitude and latitude of 
 ## 11-11-19
 
 Introduction to D3. I learned about the enter update and exit pattern of D3. The essence is that you enter elements in your dom by filling up the data you have loaded in. You then update these elements with whatever you need to make your visualization. Lastly you exit, which can for example remove any not used elements. Exit lets you do things with the elements that don't have any data assigned to them.
+
+## 12-11-19
+
+I started today by beginning work on my own app. The first thing I wanted to do is get a map of Japan in D3. I looked at examples of how to plot a chart with D3 with geolocations in mind. I created a test environment to play around with a couple of examples. I searched for a SVG file of the Japanese map. I implemented the map data locally. After I was statisfied with the result, I placed the test code inside my actual app code. I got it to work with together with the SPARQL query.
+
+![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/firstmapd3.png)
+
+I rewrote some of my original fetch code to be more functional. I removed some variable await declarations and replaced them with a `.then`.
