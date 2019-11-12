@@ -134,3 +134,7 @@ I started today by beginning work on my own app. The first thing I wanted to do 
 ![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/firstmapd3.png)
 
 I rewrote some of my original fetch code to be more functional. I removed some variable await declarations and replaced them with a `.then`.
+
+### Next step
+
+The next step is to render the geolocation points on the map from my SPARQL data. I added one static set of coordinates to see if they would work. They are rendered on the page, but as you can tell from the image they are not in the correct place.
