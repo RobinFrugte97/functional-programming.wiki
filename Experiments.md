@@ -55,3 +55,27 @@ For my first experiment with D3 I played around with different kinds of D3 suppo
 ![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/d3experiment.png)
 
 Above is a screenshot. You can't see it, but the SVG also has an animation on the circle. The animation is on the `r` radius, which makes it so it changes is size. It does this over a period of 3 seconds.
+
+---
+## First D3 map
+My first step in building my app was to implement the map of Japan. I downloaded a JSON file with the svg coordinates to plot on my svg field. I had to adjust the scale to get the map to be the right size. Position it with the translate.
+
+```
+function drawChart(topo) {
+	console.log("Drawing map of Japan...");
+	
+	let svg = d3.select("svg")
+		.attr("width", width)
+		.attr("height", height)
+	//Control size and position of Japan within the screen.
+	projection
+		.scale(2000)
+		.translate([-3900, 1800])
+	svg.selectAll("path")
+		.data(topo.features).enter()
+		.append("path")
+		.attr("class", "feature")
+		.attr("d", path)
+		.style("fill", "lightgreen")
+}
+```
