@@ -176,3 +176,32 @@ d3.select("svg").selectAll("circle")
 ```
 
 For now the coordinates will be indicated with a simple circle, later this will be an image of the print.
+
+The images are now working thanks to Kim.
+```
+d3.select("svg").selectAll("image")
+			.data(data).enter()
+			.append("image")
+			.attr("xlink:href", data.printImage)
+			.attr("x", function (d) { return projection([d.long, d.lat])[0] })
+			.attr("y", function (d) { return projection([d.long, d.lat])[1] })
+			.attr("width", "3em")
+			.attr("height", "2em")
+	})
+```
+This is the version I made myself, but it didn't work. For some reason the `xlink:href` attribute with the image source was not added to the image elements.
+
+
+```
+d3.select("svg").selectAll("images")
+			.data(data).enter()
+			.append("image")
+			.attr("xlink:href", data => data.printImage)
+			.attr("x", function (d) { return projection([d.long, d.lat])[0] })
+			.attr("y", function (d) { return projection([d.long, d.lat])[1] })
+			.attr("width", "3em")
+			.attr("height", "2em")
+	})
+```
+
+Thanks to Kim I managed to fix the issue. I select all `images` now instead of all `image`. The image source is wrapped in a function now and it works. 
