@@ -138,3 +138,41 @@ I rewrote some of my original fetch code to be more functional. I removed some v
 ### Next step
 
 The next step is to render the geolocation points on the map from my SPARQL data. I added one static set of coordinates to see if they would work. They are rendered on the page, but as you can tell from the image they are not in the correct place.
+
+## 13-11-19
+
+I fixed the scaling on the chart so that it scales with the width and height of the container. It is also always centered.
+```
+function setChartPosition(topo) {
+	let projection = d3.geoMercator().scale(150).center(d3.geoCentroid(topo))
+		.translate([width / 2, height / 2]);
+	let path = d3.geoPath().projection(projection);
+
+	// using the path determine the bounds of the current map and use 
+	// these to determine better values for the scale and translation
+	let bounds = path.bounds(topo);
+	let hscale = 150 * width / (bounds[1][0] - bounds[0][0]);
+	let vscale = 150 * height / (bounds[1][1] - bounds[0][1]);
+	let scale = (hscale < vscale) ? hscale : vscale;
+
+	// new projection
+	projection = d3.geoMercator().center(d3.geoCentroid(topo))
+		.scale(scale).translate([width - (bounds[0][0] + bounds[1][0]) / 2,
+		height - (bounds[0][1] + bounds[1][1]) / 2]);
+	path = path.projection(projection);
+	return [path, projection]
+}
+```
+
+After fixing the map of Japan I got the geolocation test to correctly show on the Japanese map, by using the same formula to position the chart.
+
+```
+d3.select("svg").selectAll("circle")
+  .data(data).enter()
+  .append("circle")
+  .attr("cx", function (d) { console.log(d); return setChartPosition(topo)[1](d)[0] })
+  .attr("cy", function (d) { return setChartPosition(topo)[1](d)[1] })
+  .attr("r", "8px")
+```
+
+For now the coordinates will be indicated with a simple circle, later this will be an image of the print.
