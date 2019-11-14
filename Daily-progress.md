@@ -204,4 +204,10 @@ d3.select("svg").selectAll("images")
 	})
 ```
 
-Thanks to Kim I managed to fix the issue. I select all `images` now instead of all `image`. The image source is wrapped in a function now and it works. 
+Thanks to Kim I managed to fix the issue. I select all `images` now instead of all `image`. The image source is wrapped in a function now and it works because the d3 attribute needs a callback function instead of one variable.
+
+## 14-11-19
+
+I decided to show all objects in Japan instead of just the prints. This allows me show more objects on the chart. I'm now able to change the subject of the objects in the visualisation by adjusting the subjects in the SPARQL query.
+
+![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/screenshotEveryObject.png)
