@@ -191,7 +191,7 @@ let filterTrash = {
 async function cleaningData(data, filterTrash){
     regexBuilder(filterTrash)
     data = await splittingEntries(data)
-    data = await replacingCharacters(data)
+    data = await replacingCharacters(data, regexps)
     data = await entryToLowerCase(data)
     data = await filterEntries(data, regexps)
     data = await capitalizeFirstLetter(data)
@@ -224,8 +224,8 @@ function entryToLowerCase(data) {
 
 
 ```
-function replacingCharacters(data){
-    return data.map(entry => entry.replace(/;/g, ','))
+function replacingCharacters(data, regexps){
+    return data.map(entry => entry.replace(regexps.seperatorRegex, ', '))
 }
 ```
 
@@ -244,8 +244,7 @@ function regexBuilder(filterTrash) {
 
 ```
 function filterEntries(data, regexps) {
-    data = data.filter(entry => entry.replace(regexps.trashEntryRegex, ''))
-    return data = data.filter(entry => entry.replace(regexps.seperatorRegex, ', '))
+    return data.filter(entry => entry.replace(regexps.trashEntryRegex, ''))
 }
 ```
 
@@ -262,6 +261,6 @@ function capitalizeFirstLetter(data) {
 <details>
 <summary>Opgeschoonde data</summary>
 ```
-"Gamen, uitgaan", "Handbal", "Tekenen, ukelele spelen, schilderen, koken, bakken, haken, films, video's maken, fotografie", "Sporten, muziek luisteren, series kijken, films kijken, met vrienden uithangen", "Netflix, tekenen, eten", "Voetbal,muziek,vakantie,strand,vrienden", "Bier drinken, muziek luisteren, sporten,", "Voetbal, gamen, design, schoenen verzamelen", "Voetbal, gamen, bioscoop,", "Series kijken, sporten, lezen", "Pianospelen, films kijken, simsen, voetballen, tennissen, sporten", "Honkbal, auto's, ", "Varen, zwemmen, pianospelen, dansen", "Muziek maken, muziek produceren, uitgaan met vrienden", "Skien, surfen, kitesurfen, wielrennen", "Voetbal, gezelligheid, kleding", "Muziek,games,", "Tekenen, gamen(nintendo), lezen, wandelen,  ", "Schilderen en winkelen", "Netflix, festival, shoppen", "Tennis", "Chillen", "Lopen", "Volleybal, graphic design, basketbal", "Reizen, zwemmen, muziek luisteren", "Vormgeven, gamen, tafeltennis, bioscoop", "Graffiti, snowboarden, films kijken, koken, reizen", "Gamen, lezen", "Rollerskaten,snowboarden,tekenen,tv kijken,drankjes doen", "Gamen,", "Relaxen,hockey,biertjedrinken", "Coderen, tennis, voetbalwedstrijden analyseren", "Tekenen, gamen, lezen, schrijven", "Fotografie, plantenverzorging, slapen, festivalbezoeken", "Chillen, sporten, uitgaan", "Gamen, leven", "Gamen, serie kijken, terrass pakken", "Hockey,netflix,uitgaan", "Voetballen, feesten", "Netflixen, vrienden meeten, reizen", "Vliegvissen, programmeren, reizen, netflix, dansen, uit gaan, wandelen", "Eten, bios pakken, muziek luisteren, dansen op festivals, rijden", "Fotografie,dj", "Netflix, fitness", "Netflix, borrelen, slapen", "Muziek, slapen, films, chillen", "Voetbal", "Gamen, wandelen, fietsen door mooie gebieden, leuk…bezoeken, koffie drinken, veel planten verzamelen", "Voetballen, boxen, tekenen, dansen, zingen", "Voetbal,mountainbiking,computer-hardware,handel in…-restoraties,sci-fi boeken lezen,japanse cultuur,", "Tekenen, muziek maken", "Slapen, films kijken", "Gamen, afspreken met vrienden, uitgaan", "Wielrennen, voetballen, gitaarspelen", "Voetballen,netflixen:fifa", "Series kijken , muziek luisteren , afspreken met mensen , festivallen bezoeken , lekker eten", "Gamen, netflix kijken, sporten", "Schilderen, computeren", "Sporten,computeren", "Tekenen, serie's kijken, drankje drinken", "Series kijken, tekenen", "Films, muziek, games", "Fitness, voetbal, tennis, uitgaan, tekenen", "Muziek luisteren en zoeken", "Gamen", "Hockey", "Drummen, gamen, chillen", "Gamen, karten", "Tekenen, voetballen ", "Zingen, gitaar spelen, fotograferen", "Basketbal,uitgaan", "Skateboarden, fotograferen, filmen, drummen", "Gitaar spelen, gamen, waterpolo, wandelen, reizen", "Feesten , borrelen , netflixen , vakantie ", "Motorrijden,gamen", "Fitness, ", "Dichten , blowen", "Games, tekenen, gitaar, muziek maken", "Films en series"
+"Gamen,  uitgaan", "Handbal", "Tekenen,  ukelele spelen,  schilderen,  koken,  bakken,  haken,  films,  video's maken,  fotografie", "Sporten,  muziek luisteren,  series kijken,  films kijken,  met vrienden uithangen", "Netflix,  tekenen,  eten", "Voetbal, muziek, vakantie, strand, vrienden", "Bier drinken,  muziek luisteren,  sporten, ", "Voetbal,  gamen,  design,  schoenen verzamelen", "Voetbal,  gamen,  bioscoop, ", "Series kijken,  sporten,  lezen", "Pianospelen,  films kijken,  simsen,  voetballen,  tennissen,  sporten", "Honkbal,  auto's,  ", "Varen,  zwemmen,  pianospelen,  dansen", "Muziek maken,  muziek produceren,  uitgaan met vrienden", "Skien,  surfen,  kitesurfen,  wielrennen", "Voetbal,  gezelligheid,  kleding", "Muziek, games, ", "Tekenen,  gamen(nintendo),  lezen,  wandelen,   ", "Schilderen en winkelen", "Netflix,  festival,  shoppen", "Tennis", "Chillen", "Lopen", "Volleybal,  graphic design,  basketbal", "Reizen,  zwemmen,  muziek luisteren", "Vormgeven,  gamen,  tafeltennis,  bioscoop", "Graffiti,  snowboarden,  films kijken,  koken,  reizen", "Gamen,  lezen", "Rollerskaten, snowboarden, tekenen, tv kijken, drankjes doen", "Gamen, ", "Relaxen, hockey, biertjedrinken", "Coderen,  tennis,  voetbalwedstrijden analyseren", "Tekenen,  gamen,  lezen,  schrijven", "Fotografie,  plantenverzorging,  slapen,  festivalbezoeken", "Chillen,  sporten,  uitgaan", "Gamen,  leven", "Gamen,  serie kijken,  terrass pakken", "Hockey, netflix, uitgaan", "Voetballen,  feesten", "Netflixen,  vrienden meeten,  reizen", "Vliegvissen,  programmeren,  reizen,  netflix,  dansen,  uit gaan,  wandelen", "Eten,  bios pakken,  muziek luisteren,  dansen op festivals,  rijden", "Fotografie, dj", "Netflix,  fitness", "Netflix,  borrelen,  slapen", "Muziek,  slapen,  films,  chillen", "Voetbal", "Gamen,  wandelen,  fietsen door mooie gebieden,  l…zoeken,  koffie drinken,  veel planten verzamelen", "Voetballen,  boxen,  tekenen,  dansen,  zingen", "Voetbal, mountainbiking, computer-hardware, handel…storaties, sci-fi boeken lezen, japanse cultuur, ", "Tekenen,  muziek maken", "Slapen,  films kijken", "Gamen,  afspreken met vrienden,  uitgaan", "Wielrennen,  voetballen,  gitaarspelen", "Voetballen, netflixen, fifa", "Series kijken, muziek luisteren, afspreken met mensen, festivallen bezoeken, lekker eten", "Gamen,  netflix kijken,  sporten", "Schilderen,  computeren", "Sporten, computeren", "Tekenen,  serie's kijken,  drankje drinken", "Series kijken,  tekenen", "Films,  muziek,  games", "Fitness,  voetbal,  tennis,  uitgaan,  tekenen", "Muziek luisteren en zoeken", "Gamen", "Hockey", "Drummen,  gamen,  chillen", "Gamen,  karten", "Tekenen,  voetballen ", "Zingen,  gitaar spelen,  fotograferen", "Basketbal, uitgaan", "Skateboarden,  fotograferen,  filmen,  drummen", "Gitaar spelen,  gamen,  waterpolo,  wandelen,  reizen", "Feesten, borrelen, netflixen, vakantie ", "Motorrijden, gamen", "Fitness,  ", "Dichten, blowen", "Games,  tekenen,  gitaar,  muziek maken", "Films en series"
 ```
 </details>
