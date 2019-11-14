@@ -172,3 +172,174 @@ function capitalizeFirstLetter(lowerCaseData){
 ```
 
 I have to add the rest of the string to it to combine them. If I slice the original entry from the second character, I get the part of the entry I want to combine with the capitalized first letter. (This took me way too long to figure out)
+
+---
+
+## Week 2
+
+Firstly, I made my code a lot more functional by having all the functions return something to the main function, instead of having a waterfall of functions.
+
+```
+let filterTrash = {
+    seperators: [";", " ; ", " ;", ","],
+    trash: ["hobbies zijn voor de delusionals", "geen", "nvt", "n.v.t"]
+}
+```
+
+
+```
+async function cleaningData(data, filterTrash){
+    regexBuilder(filterTrash)
+    data = await splittingEntries(data)
+    data = await replacingCharacters(data)
+    data = await entryToLowerCase(data)
+    data = await filterEntries(data, regexps)
+    data = await capitalizeFirstLetter(data)
+    console.log(data)  
+}
+```
+
+
+```
+function splittingEntries(data){
+    return data.split("\n")
+}
+```
+
+
+```
+function replacingCharacters(data){
+    return data.map(entry => entry.replace(/;/g, ','))
+}
+```
+
+
+
+```
+function entryToLowerCase(data) {
+    return data.map(entry => entry.toLowerCase())
+}
+```
+
+
+
+```
+function replacingCharacters(data){
+    return data.map(entry => entry.replace(/;/g, ','))
+}
+```
+
+
+
+```
+function regexBuilder(filterTrash) {
+    let trashEntryRegex = new RegExp(filterTrash.trash.join("|"), 'gi')
+    let seperatorRegex = new RegExp(filterTrash.seperators.join("|"), 'gi')
+    return regexps = {trashEntryRegex, seperatorRegex}
+}
+```
+
+
+
+
+```
+function filterEntries(data, regexps) {
+    data = data.filter(entry => entry.replace(regexps.trashEntryRegex, ''))
+    return data = data.filter(entry => entry.replace(regexps.seperatorRegex, ', '))
+}
+```
+
+
+
+
+```
+function capitalizeFirstLetter(data) {
+    return data.map(entry => entry.charAt(0)
+                .toUpperCase() + entry.slice(1))
+}
+```
+
+<details>
+<summary>Opgeschoonde data</summary>
+```
+0: "Gamen, uitgaan"
+1: "Handbal"
+2: "Tekenen, ukelele spelen, schilderen, koken, bakken, haken, films, video's maken, fotografie"
+3: "Sporten, muziek luisteren, series kijken, films kijken, met vrienden uithangen"
+4: "Netflix, tekenen, eten"
+5: "Voetbal,muziek,vakantie,strand,vrienden"
+6: "Bier drinken, muziek luisteren, sporten,"
+7: "Voetbal, gamen, design, schoenen verzamelen"
+8: "Voetbal, gamen, bioscoop,"
+9: "Series kijken, sporten, lezen"
+10: "Pianospelen, films kijken, simsen, voetballen, tennissen, sporten"
+11: "Honkbal, auto's, "
+12: "Varen, zwemmen, pianospelen, dansen"
+13: "Muziek maken, muziek produceren, uitgaan met vrienden"
+14: "Skien, surfen, kitesurfen, wielrennen"
+15: "Voetbal, gezelligheid, kleding"
+16: "Muziek,games,"
+17: "Tekenen, gamen(nintendo), lezen, wandelen,  "
+18: "Schilderen en winkelen"
+19: "Netflix, festival, shoppen"
+20: "Tennis"
+21: "Chillen"
+22: "Lopen"
+23: "Volleybal, graphic design, basketbal"
+24: "Reizen, zwemmen, muziek luisteren"
+25: "Vormgeven, gamen, tafeltennis, bioscoop"
+26: "Graffiti, snowboarden, films kijken, koken, reizen"
+27: "Gamen, lezen"
+28: "Rollerskaten,snowboarden,tekenen,tv kijken,drankjes doen"
+29: "Gamen,"
+30: "Relaxen,hockey,biertjedrinken"
+31: "Coderen, tennis, voetbalwedstrijden analyseren"
+32: "Tekenen, gamen, lezen, schrijven"
+33: "Fotografie, plantenverzorging, slapen, festivalbezoeken"
+34: "Chillen, sporten, uitgaan"
+35: "Gamen, leven"
+36: "Gamen, serie kijken, terrass pakken"
+37: "Hockey,netflix,uitgaan"
+38: "Voetballen, feesten"
+39: "Netflixen, vrienden meeten, reizen"
+40: "Vliegvissen, programmeren, reizen, netflix, dansen, uit gaan, wandelen"
+41: "Eten, bios pakken, muziek luisteren, dansen op festivals, rijden"
+42: "Fotografie,dj"
+43: "Netflix, fitness"
+44: "Netflix, borrelen, slapen"
+45: "Muziek, slapen, films, chillen"
+46: "Voetbal"
+47: "Gamen, wandelen, fietsen door mooie gebieden, leuke dingen met vrienden, festival bezoeken, koffie drinken, veel planten verzamelen"
+48: "Voetballen, boxen, tekenen, dansen, zingen"
+49: "Voetbal,mountainbiking,computer-hardware,handel in technologie,video-gamen,meubel-restoraties,sci-fi boeken lezen,japanse cultuur,"
+50: "Tekenen, muziek maken"
+51: "Slapen, films kijken"
+52: "Gamen, afspreken met vrienden, uitgaan"
+53: "Wielrennen, voetballen, gitaarspelen"
+54: "Voetballen,netflixen:fifa"
+55: "Series kijken , muziek luisteren , afspreken met mensen , festivallen bezoeken , lekker eten"
+56: "Gamen, netflix kijken, sporten"
+57: "Schilderen, computeren"
+58: "Sporten,computeren"
+59: "Tekenen, serie's kijken, drankje drinken"
+60: "Series kijken, tekenen"
+61: "Films, muziek, games"
+62: "Fitness, voetbal, tennis, uitgaan, tekenen"
+63: "Muziek luisteren en zoeken"
+64: "Gamen"
+65: "Hockey"
+66: "Drummen, gamen, chillen"
+67: "Gamen, karten"
+68: "Tekenen, voetballen "
+69: "Zingen, gitaar spelen, fotograferen"
+70: "Basketbal,uitgaan"
+71: "Skateboarden, fotograferen, filmen, drummen"
+72: "Gitaar spelen, gamen, waterpolo, wandelen, reizen"
+73: "Feesten , borrelen , netflixen , vakantie "
+74: "Motorrijden,gamen"
+75: "Fitness, "
+76: "Dichten , blowen"
+77: "Games, tekenen, gitaar, muziek maken"
+78: "Films en series"
+```
+</details>
