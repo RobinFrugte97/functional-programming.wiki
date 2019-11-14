@@ -211,3 +211,11 @@ Thanks to Kim I managed to fix the issue. I select all `images` now instead of a
 I decided to show all objects in Japan instead of just the prints. This allows me show more objects on the chart. I'm now able to change the subject of the objects in the visualisation by adjusting the subjects in the SPARQL query.
 
 ![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/screenshotEveryObject.png)
+
+### More functional
+
+I spent the majority of the day making my application more functional. Yesterday I already seperated most of my code in functions that can be reused. In my main Javascript file there is a single function that builds the visualisation. The first function called by the main function `fetchData`, fetches the data and cleans it before returning it to the main function. After that, the cleaned data is given as a parameter to the `drawVis` function, which generates the chart with the images on it.
+
+I also seperated some functions or function groups in modules. This allows for better reusablity, which is one of the main points of functional programming.
+
+I made the cleanup code I wrote last week functional in the same manner, except for the modules.
