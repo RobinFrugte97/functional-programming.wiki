@@ -179,15 +179,16 @@ I have to add the rest of the string to it to combine them. If I slice the origi
 
 Firstly, I made my code a lot more functional by having all the functions return something to the main function, instead of having a waterfall of functions.
 
-```
+```javascript
 let filterTrash = {
     seperators: [";", " ; ", " ;", ","],
-    trash: ["hobbies zijn voor de delusionals", "geen", "nvt", "n.v.t"]
+    trash: ["hobbies zijn voor de delusionals", "geen", "nvt", "n.v.t", "", " "]
 }
 ```
+Here I create an object with entries I want to remove, or parts of entries I want to replace.
 
 
-```
+```javascript
 async function cleaningData(data, filterTrash){
     regexBuilder(filterTrash)
     data = await splittingEntries(data)
@@ -198,65 +199,60 @@ async function cleaningData(data, filterTrash){
     console.log(data)  
 }
 ```
+This is the main function. The function is asynchronous, and waits for every function to return its outcome before continueing in the next.
+In the end the result is logged in the console.
 
-
-```
+```javascript
 function splittingEntries(data){
     return data.split("\n")
 }
 ```
-
-
-```
-function replacingCharacters(data){
-    return data.map(entry => entry.replace(/;/g, ','))
-}
-```
+This function splits on every linebreak. Every line is now inside an array as a seperate entry. 
 
 
 
-```
+```javascript
 function entryToLowerCase(data) {
     return data.map(entry => entry.toLowerCase())
 }
 ```
+This function remaps the entire array and sets all the entries to lowercase. A new array with lowercase values is returned.
 
 
-
-```
+```javascript
 function replacingCharacters(data, regexps){
     return data.map(entry => entry.replace(regexps.seperatorRegex, ', '))
 }
 ```
+This function changes how entries with multiple hobbies are seperated. The seperators that I want to change are located in the filterTrash object. I use this object in the function below to create a regular expression, which I use to replace the seperators with a single consistant seperator.
 
 
-
-```
+```javascript
 function regexBuilder(filterTrash) {
     let trashEntryRegex = new RegExp(filterTrash.trash.join("|"), 'gi')
     let seperatorRegex = new RegExp(filterTrash.seperators.join("|"), 'gi')
     return regexps = {trashEntryRegex, seperatorRegex}
 }
 ```
+This function creates regular expressions to use for filtering and replacing entries of parts of entries. It joins items from an array by the `|` character, which is the regex seperator character. It adds `gi` to the end to get every occurance in the string I'm changing.
 
 
-
-
-```
+```javascript
 function filterEntries(data, regexps) {
-    return data.filter(entry => entry.replace(regexps.trashEntryRegex, ''))
+    return data.filter(entry => entry.replace(regexps.trashEntryRegex, 'geen hobby'))
 }
 ```
+This function filters out all worthless entries, as described at the filterTrash object. It uses the regex builder function to build a regular expression to indicate what to replace. I decided to replace these worthless values, which includes empty values, with 'geen hobby'. I think in this case, when a person chooses not to mention their hobby, it can be assumed they have no hobby or just don't want to disclose their hobby. I think 'geen hobby' is a suitable solution.
 
 
-
-
-```
+```javascript
 function capitalizeFirstLetter(data) {
     return data.map(entry => entry.charAt(0)
                 .toUpperCase() + entry.slice(1))
 }
 ```
+This function turns the first character of an entry to uppercase. I have to add the rest of the entry back to the capitalized letter otherwise only the first letter will be returned.
+
 
 <details>
 <summary>Opgeschoonde data</summary>
