@@ -127,6 +127,33 @@ I started off today with my SPARQL query. I added the longitude and latitude of 
 
 Introduction to D3. I learned about the enter update and exit pattern of D3. The essence is that you enter elements in your dom by filling up the data you have loaded in. You then update these elements with whatever you need to make your visualization. Lastly you exit, which can for example remove any not used elements. Exit lets you do things with the elements that don't have any data assigned to them.
 
+We also did a d3 experiment. We had a limited amount of time to create a face in d3. This is my result:
+
+![](https://github.com/RobinFrugte97/functional-programming/blob/master/src/images/d3experiment.png)
+
+```html
+<svg viewbox="0 0 1000 1000">
+        <defs>
+            <radialGradient id="myGradient">
+                <stop offset="10%" stop-color="gold" />
+                <stop offset="95%" stop-color="red" />
+            </radialGradient>
+        </defs>
+        
+        <!-- using my linear gradient -->
+        <g>
+            <circle cx="500" cy="250" r="120" fill="url('#myGradient')">
+                <animate attributeName="r" values="150;175;150" dur="3s" repeatCount="indefinite" />
+            </circle>
+            <circle cx="450" cy="200" r="20" fill="black"></circle>
+            <circle cx="550" cy="200" r="20" fill="black"></circle>
+            <ellipse cx="500" cy="300" rx="40" ry="20" fill="black"></ellipse>
+            <rect width="20" height="20" x="510" y="250" fill="white">
+            </rect>
+        </g>
+</svg>
+```
+
 ## 12-11-19
 
 I started today by beginning work on my own app. The first thing I wanted to do is get a map of Japan in D3. I looked at examples of how to plot a chart with D3 with geolocations in mind. I created a test environment to play around with a couple of examples. I searched for a SVG file of the Japanese map. I implemented the map data locally. After I was statisfied with the result, I placed the test code inside my actual app code. I got it to work with together with the SPARQL query.
