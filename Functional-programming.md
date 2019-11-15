@@ -1,4 +1,7 @@
-# Fun Fun Function
+# Functional programming
+Functional programming is all about creating short, functional and reusable code. The goal is to have your code be made up of seperate functions. If your code is functional enough, you can even seperate functions in modules for easy reuseability.
+
+## Fun Fun Function
 To get a better understanding of functional programming I am going to follow the Youtube video series of [Fun Fun Function](https://www.youtube.com/playlist?list=PL0zVEGEvSaeEd9hlmCXrk5yUyqUag-n84)
 
 ## Video 1: Higher-order functions
@@ -46,4 +49,5 @@ To get a better understanding of functional programming I am going to follow the
 
 - Promises are more powerful than callbacks.
 - Promises can resolve or reject.
+- Promises can be resolved using asynchronous functions and awaiting the promise result. You can also use `.then()` to create a chain of what to do with the promise result.
  
