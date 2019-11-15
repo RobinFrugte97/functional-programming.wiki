@@ -113,7 +113,7 @@ I pitched my idea to Richard. I liked the idea, but he told me the data would be
 ## 7-11-19
 
 I started off today with my SPARQL query. I added the longitude and latitude of every entry to the query. 
-```
+```javascript
 ?place skos:exactMatch/wgs84:lat ?lat .
 ?place skos:exactMatch/wgs84:long ?long .
 ?place skos:exactMatch/gn:parentCountry ?land .
@@ -169,7 +169,7 @@ The next step is to render the geolocation points on the map from my SPARQL data
 ## 13-11-19
 
 I fixed the scaling on the chart so that it scales with the width and height of the container. It is also always centered.
-```
+```javascript
 function setChartPosition(topo) {
 	let projection = d3.geoMercator().scale(150).center(d3.geoCentroid(topo))
 		.translate([width / 2, height / 2]);
@@ -193,7 +193,7 @@ function setChartPosition(topo) {
 
 After fixing the map of Japan I got the geolocation test to correctly show on the Japanese map, by using the same formula to position the chart.
 
-```
+```javascript
 d3.select("svg").selectAll("circle")
   .data(data).enter()
   .append("circle")
@@ -205,7 +205,7 @@ d3.select("svg").selectAll("circle")
 For now the coordinates will be indicated with a simple circle, later this will be an image of the print.
 
 The images are now working thanks to Kim.
-```
+```javascript
 d3.select("svg").selectAll("image")
 			.data(data).enter()
 			.append("image")
@@ -219,7 +219,7 @@ d3.select("svg").selectAll("image")
 This is the version I made myself, but it didn't work. For some reason the `xlink:href` attribute with the image source was not added to the image elements.
 
 
-```
+```javascript
 d3.select("svg").selectAll("images")
 			.data(data).enter()
 			.append("image")
