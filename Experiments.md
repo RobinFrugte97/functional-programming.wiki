@@ -57,6 +57,33 @@ For my first experiment with D3 I played around with different kinds of D3 suppo
 Above is a screenshot. You can't see it, but the SVG also has an animation on the circle. The animation is on the `r` radius, which makes it so it changes is size. It does this over a period of 3 seconds.
 
 ---
+## Fetching data
+
+```javascript
+export async function fetchData(queryUrl, query) {
+    const res = await fetch(queryUrl + "?query=" + encodeURIComponent(query) + "&format=json")
+    const jsonRes = await res.json()
+    let data = jsonRes.results.bindings
+    return data = data.map(cleanData)
+}
+
+function cleanData(row) {
+    //Object function Laurens
+    let result = []
+    Object.entries(row)
+        .forEach(([key, propValue]) => {
+            result[key] = propValue.value
+        })
+    result.forEach(entry => {
+            entry.lat = parseFloat(entry.lat)
+            entry.long = parseFloat(entry.long)
+    })
+    return result
+}
+```
+I fetch my data in a seperate module. This module fetches the data and then cleans it before returning the data to the main function. The data cleaning function removes the nested objects and changes the string coordinates to numbers with parseFloat() to be able to plot them on a chart.
+
+---
 ## First D3 map
 My first step in building my app was to implement the map of Japan. I downloaded a JSON file with the svg coordinates to plot on my svg field. I had to adjust the scale to get the map to be the right size. Position it with the translate.
 
