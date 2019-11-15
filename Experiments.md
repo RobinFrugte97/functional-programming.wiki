@@ -1,7 +1,7 @@
 ## Datacleaning
 
 I started cleaning the survey data from CMD. I tried loading in a csv file with d3.csv but I ran into some issues. 
-```
+```javascript
 d3.csv("https://gist.github.com/RobinFrugte97/a5e17cb2420bb1a671ff3912fb1d8cda")
     .then((data) => console.log(data))
 ```
@@ -12,7 +12,7 @@ First I tried loading in the data from my csv hosted on a gist on Github. I got 
 
 I am fetching my SPARQL query data with an asynchoronous function;
 
-```
+```javascript
 async function runQuery(queryUrl, query){
     let getData = await fetch(queryUrl+"?query="+ encodeURIComponent(query) +"&format=json")
     let responseData = await getData.json()
@@ -27,7 +27,7 @@ I await the fetch results before I put it in a variable and turn it into JSON.
 ---
 ## D3 experiment
 
-```
+```html
  <svg viewbox="0 0 1000 1000">
         <defs>
             <radialGradient id="myGradient">
@@ -87,7 +87,7 @@ I fetch my data in a seperate module. This module fetches the data and then clea
 ## First D3 map
 My first step in building my app was to implement the map of Japan. I downloaded a JSON file with the svg coordinates to plot on my svg field. I had to adjust the scale to get the map to be the right size. Position it with the translate.
 
-```
+```javascript
 function drawChart(topo) {
 	console.log("Drawing map of Japan...");
 	
@@ -106,3 +106,20 @@ function drawChart(topo) {
 		.style("fill", "lightgreen")
 }
 ```
+
+### Note: This code has been changed
+
+```javascript
+function drawChart(topo) {
+    console.log("Drawing map of Japan...")
+    let svg = d3.select("svg")
+    let chartContainer = svg.append("g")
+    chartContainer.selectAll("path")
+        .data(topo.features).enter()
+        .append("path")
+            .attr("class", "feature")
+            .attr("d", setElementPosition(topo)[0])
+}
+```
+
+The code now uses a function to caculate the position, scale and view within the container. Styles have also been moved to the css stylesheet.
