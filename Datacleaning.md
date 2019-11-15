@@ -175,6 +175,10 @@ I have to add the rest of the string to it to combine them. If I slice the origi
 
 ---
 
+### Things to do better
+
+The code is not functional at the moment. I have created a 'waterfall' of functions in which one function calls the next and so forth. I want to make it so the functions are not dependant on the other functions if it's not necessary. Next week I will work on making the code more functional and experimenting more with different cleaning methods.
+
 ## Week 2
 
 Firstly, I made my code a lot more functional by having all the functions return something to the main function, instead of having a waterfall of functions.
