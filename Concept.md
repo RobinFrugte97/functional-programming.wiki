@@ -2,7 +2,7 @@
 
 I started think of a topic to base my data visualisation around. I wanted to do something spatial on a map, because the geolocations of the objects will be released soon.
 
-## Objecten
+## Objects
 
 I wanted to base my concept around objects of a chart. There are a lot of different objects in the museum collection, with different origins, creating methods and from different time periods. I want to showoff all Japanese objects.
 
